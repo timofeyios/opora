@@ -21,12 +21,29 @@ python -m http.server 8000
 
 Затем открыть `http://localhost:8000`.
 
-## Как выложить на GitHub Pages
+## Живая версия
+
+https://timofeyios.github.io/opora/
+
+Сайт опубликован из ветки `gh-pages`. Ветка `main` содержит те же файлы и используется для разработки.
+
+## Как обновить
+
+```bash
+git add .
+git commit -m "Обновление сайта"
+git push origin main
+git subtree push --prefix . origin gh-pages
+```
+
+Если `git subtree` не установлен, можно переключиться на `gh-pages`, перенести изменения и запушить.
+
+## Как выложить заново
 
 1. Создать публичный репозиторий, например `opora`.
 2. Загрузить в него **содержимое папки `public`** (не всю папку `opora`).
 3. В настройках репозитория: **Settings → Pages → Build and deployment → Deploy from a branch**.
-4. Выбрать ветку `main` и папку `/ (root)`, сохранить.
+4. Выбрать ветку `gh-pages` и папку `/ (root)`, сохранить.
 5. Через 1—2 минуты сайт будет доступен по адресу `https://<username>.github.io/opora/`.
 
 Файл `.nojekyll` уже добавлен, чтобы GitHub Pages не обрабатывал сайт через Jekyll.
